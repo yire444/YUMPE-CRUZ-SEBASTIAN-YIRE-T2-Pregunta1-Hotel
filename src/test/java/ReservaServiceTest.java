@@ -9,6 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
 @ExtendWith(MockitoExtension.class)
@@ -50,5 +51,14 @@ public class ReservaServiceTest {
 
         assertEquals("Debe ingresar una fecha valida", resultado);
         verifyNoInteractions(reservaRepository);
+    }
+
+    @Test
+    void test5_cuandoDatosSonValidos_debeRegistrarYRetornarMensajeExito() {
+        LocalDate fechaValida = LocalDate.now().plusDays(2);
+        String resultado = reservaService.registrarReserva("205", "Carlos Mendoza", fechaValida);
+
+        assertEquals("El registro ha sido exitoso", resultado);
+        verify(reservaRepository).guardarReserva("205", "Carlos Mendoza", fechaValida);
     }
 }
