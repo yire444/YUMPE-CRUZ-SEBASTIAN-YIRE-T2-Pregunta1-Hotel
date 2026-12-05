@@ -28,6 +28,8 @@ public class ReservaService {
         if (!fechaReserva.isAfter(LocalDate.now())) {
             return "Debe ingresar una fecha valida";
         }
-        return "";
+
+        reservaRepo.guardarReserva(numeroHabitacion, nombreCliente, fechaReserva);
+        return "El registro ha sido exitoso";
     }
 }
