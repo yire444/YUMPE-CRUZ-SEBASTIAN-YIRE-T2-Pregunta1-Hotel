@@ -16,6 +16,9 @@ public class ReservaService {
                 fechaReserva == null) {
             return "Debe ingresar los datos requeridos";
         }
+        if (!numeroHabitacion.matches("^[123]\\d{2}$")) {
+            return "Ingrese una habitación valida";
+        }
         return "";
     }
 }
