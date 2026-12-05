@@ -19,6 +19,11 @@ public class ReservaService {
         if (!numeroHabitacion.matches("^[123]\\d{2}$")) {
             return "Ingrese una habitación valida";
         }
+
+        String soloLetras = nombreCliente.replaceAll("\\s+", "");
+        if (soloLetras.length() < 4 || !soloLetras.matches("^[a-zA-ZáéíóúÁÉÍÓÚñÑ]+$")) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
         return "";
     }
 }
